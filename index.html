@@ -1,0 +1,1409 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of an IT student and aspiring software developer showcasing web, IoT, Java, and networking projects.">
+  <title>IT Developer Portfolio — Dark Green</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="colors.js"></script>
+  <script src="pictures.js"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: globalThis.portfolioColors || (typeof require !== 'undefined' ? require('./colors.js') : {}),
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=Inter:wght@400;500;600&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        if (saved !== 'light') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    .fluted-emerald-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background-color: #f6fbf8;
+    }
+    html.dark .fluted-emerald-bg {
+      background-color: #06100b;
+    }
+    .fluted-emerald-bg::before {
+      content: "";
+      position: absolute;
+      inset: -48px;
+      background-image:
+        radial-gradient(ellipse 42% 32% at 18% 82%, rgba(16, 185, 129, 0.14) 0%, transparent 72%),
+        radial-gradient(ellipse 36% 36% at 44% 88%, rgba(5, 150, 105, 0.16) 0%, transparent 72%),
+        radial-gradient(ellipse 42% 38% at 72% 76%, rgba(16, 185, 129, 0.14) 0%, transparent 74%);
+      filter: blur(36px);
+    }
+    html.dark .fluted-emerald-bg::before {
+      background-image:
+        linear-gradient(180deg, rgba(3, 9, 6, 0.92) 0%, rgba(7, 19, 13, 0.45) 22%, rgba(52, 211, 153, 0.16) 27%, rgba(7, 19, 13, 0.4) 32%, transparent 56%),
+        radial-gradient(ellipse 44% 30% at 18% 80%, rgba(16, 185, 129, 0.42) 0%, rgba(5, 150, 105, 0.2) 48%, transparent 76%),
+        radial-gradient(ellipse 34% 34% at 44% 88%, rgba(52, 211, 153, 0.62) 0%, rgba(16, 185, 129, 0.28) 48%, transparent 76%),
+        radial-gradient(ellipse 40% 40% at 70% 74%, rgba(16, 185, 129, 0.56) 0%, rgba(5, 150, 105, 0.24) 48%, transparent 76%),
+        radial-gradient(ellipse 30% 24% at 88% 84%, rgba(5, 150, 105, 0.28) 0%, transparent 72%);
+      filter: blur(34px);
+    }
+    .fluted-emerald-bg::after {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      background-image:
+        linear-gradient(180deg, rgba(246, 251, 248, 0.35) 0%, transparent 35%, rgba(246, 251, 248, 0.25) 100%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(4, 120, 87, 0.06) 0px,
+          rgba(4, 120, 87, 0.03) 2px,
+          rgba(255, 255, 255, 0.35) 4px,
+          transparent 7px,
+          rgba(4, 120, 87, 0.05) 14px,
+          rgba(4, 120, 87, 0.08) 16px
+        );
+      filter: blur(2.5px);
+    }
+    html.dark .fluted-emerald-bg::after {
+      background-image:
+        linear-gradient(180deg, rgba(4, 10, 7, 0.65) 0%, rgba(4, 10, 7, 0.12) 25%, rgba(52, 211, 153, 0.04) 28%, rgba(4, 10, 7, 0.08) 58%, rgba(4, 10, 7, 0.38) 100%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(2, 8, 5, 0.88) 0px,
+          rgba(2, 8, 5, 0.68) 2px,
+          rgba(52, 211, 153, 0.18) 3.5px,
+          rgba(167, 243, 208, 0.1) 5px,
+          rgba(8, 22, 15, 0.12) 7px,
+          rgba(4, 14, 9, 0.42) 12px,
+          rgba(2, 8, 5, 0.9) 16px
+        );
+    }
+    dialog::backdrop {
+      background: rgba(16, 20, 23, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    dialog[open] {
+      animation: dialogFadeIn 0.2s cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    #mobile-drawer[open] {
+      animation: drawerSlideIn 0.24s cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    @keyframes dialogFadeIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes drawerSlideIn {
+      from { opacity: 0; transform: translateX(24px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-[#06100b] text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary/20 dark:selection:bg-dark-primary/20">
+  <div aria-hidden="true" class="fluted-emerald-bg"></div>
+  <div class="relative z-10 min-h-screen flex flex-col">
+
+    <!-- Sticky Navigation Header -->
+    <header class="sticky top-0 z-40 bg-light-surface/80 dark:bg-[#06100B]/80 backdrop-blur-md border-b border-light-outline-variant/80 dark:border-dark-outline-variant/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 h-16 flex items-center justify-between gap-3">
+        <a href="#top" class="group inline-flex items-center gap-2.5 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded-sm transition-transform duration-state-change active:scale-[0.98]">
+          <span class="relative flex h-3 w-3 shrink-0" aria-hidden="true">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.75)]"></span>
+          </span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface group-hover:text-light-primary dark:group-hover:text-dark-primary transition-colors duration-state-change truncate">Kian Cole D. Cossid</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-5 lg:gap-6">
+          <a href="#about" data-nav-link class="nav-link relative inline-flex items-center gap-1.5 py-1 font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-light-primary dark:after:bg-dark-primary after:scale-x-0 hover:after:scale-x-100 after:origin-left after:transition-transform after:duration-state-change"><i data-lucide="user" class="w-3.5 h-3.5" aria-hidden="true"></i><span>About</span></a>
+          <a href="#skills" data-nav-link class="nav-link relative inline-flex items-center gap-1.5 py-1 font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-light-primary dark:after:bg-dark-primary after:scale-x-0 hover:after:scale-x-100 after:origin-left after:transition-transform after:duration-state-change"><i data-lucide="cpu" class="w-3.5 h-3.5" aria-hidden="true"></i><span>Skills</span></a>
+          <a href="#projects" data-nav-link class="nav-link relative inline-flex items-center gap-1.5 py-1 font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-light-primary dark:after:bg-dark-primary after:scale-x-0 hover:after:scale-x-100 after:origin-left after:transition-transform after:duration-state-change"><i data-lucide="folder-git-2" class="w-3.5 h-3.5" aria-hidden="true"></i><span>Projects</span></a>
+          <a href="#education" data-nav-link class="nav-link relative inline-flex items-center gap-1.5 py-1 font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-light-primary dark:after:bg-dark-primary after:scale-x-0 hover:after:scale-x-100 after:origin-left after:transition-transform after:duration-state-change"><i data-lucide="graduation-cap" class="w-3.5 h-3.5" aria-hidden="true"></i><span>Education</span></a>
+          <a href="#contact" data-nav-link class="nav-link relative inline-flex items-center gap-1.5 py-1 font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-light-primary dark:after:bg-dark-primary after:scale-x-0 hover:after:scale-x-100 after:origin-left after:transition-transform after:duration-state-change"><i data-lucide="mail" class="w-3.5 h-3.5" aria-hidden="true"></i><span>Contact</span></a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Theme Toggle -->
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light and dark theme" class="group inline-flex items-center justify-center w-10 h-10 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:text-light-primary dark:hover:text-dark-primary hover:border-light-primary dark:hover:border-dark-primary hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:-translate-y-0.5 hover:shadow-sm active:translate-y-0 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-all duration-state-change ease-state-change">
+            <i id="theme-icon-moon" data-lucide="moon" class="w-4 h-4 dark:hidden group-hover:-rotate-12 transition-transform duration-state-change" aria-hidden="true"></i>
+            <i id="theme-icon-sun" data-lucide="sun" class="w-4 h-4 hidden dark:block group-hover:rotate-45 transition-transform duration-state-change" aria-hidden="true"></i>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-open" data-component-id="button-icon-menu" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:text-light-primary dark:hover:text-dark-primary hover:border-light-primary dark:hover:border-dark-primary hover:-translate-y-0.5 hover:shadow-sm active:translate-y-0 active:scale-95 transition-all duration-state-change ease-state-change">
+            <i data-lucide="menu" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <div class="h-0.5 w-full bg-transparent overflow-hidden">
+        <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary transition-[width] duration-75"></div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 1. Hero Section (Split Profile Hero) -->
+      <section aria-labelledby="hero-heading" class="relative overflow-hidden py-14 sm:py-20 md:py-24 border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div aria-hidden="true" class="pointer-events-none absolute -top-24 right-0 w-[520px] h-[340px] rounded-full bg-light-primary/10 dark:bg-emerald-500/10 blur-3xl"></div>
+
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 md:px-8 grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="md:col-span-7 flex flex-col items-start text-left gap-5 sm:gap-6">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest/90 dark:bg-[#0B1912]/90 border border-light-outline-variant dark:border-emerald-500/30 shadow-xs">
+              <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+                <span class="absolute inline-flex h-full w-full rounded-full bg-light-primary/35 dark:bg-emerald-400/40 scale-150"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-light-primary dark:bg-emerald-400"></span>
+              </span>
+              <span data-design-text-token="mono-sm" class="font-body text-xs sm:text-[13px] font-medium text-light-on-surface-variant dark:text-emerald-100/85 tracking-wide">IT Student &amp; Developer</span>
+            </div>
+
+            <h1 id="hero-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-[36px] leading-[42px] sm:text-[46px] sm:leading-[54px] lg:text-[52px] lg:leading-[60px] tracking-tight font-bold text-light-on-surface dark:text-white text-balance">
+              Hi, I&#39;m <span class="text-light-primary dark:text-emerald-400">Kian Cole</span>.
+              <span class="block mt-1">Building what&#39;s next.</span>
+            </h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-md sm:text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-xl leading-relaxed text-pretty">
+              I'm an IT student who loves building software, designing clean interfaces, and seeing ideas grow into working projects. Here, you'll find what I've built and what I'm learning as I go.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3.5 pt-1">
+              <!-- COMPONENT: button-primary -->
+              <a href="#projects" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-light-primary dark:bg-emerald-400 text-light-on-primary dark:text-[#042315] font-semibold hover:bg-light-primary-container dark:hover:bg-emerald-300 hover:-translate-y-0.5 shadow-sm dark:shadow-[0_8px_28px_-6px_rgba(52,211,153,0.45)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-emerald-400 transition-all duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg font-semibold">View Projects</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-state-change" aria-hidden="true"></i>
+              </a>
+
+              <a href="#about" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-light-surface-container-lowest dark:bg-[#0E1A14] text-light-on-surface dark:text-emerald-50 border border-light-outline-variant dark:border-emerald-800/70 hover:border-light-primary dark:hover:border-emerald-400/60 hover:bg-light-surface-container-low dark:hover:bg-[#14241C] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-emerald-400 transition-all duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg font-semibold">About Me</span>
+              </a>
+            </div>
+
+            <!-- Social Links -->
+            <div class="flex flex-wrap items-center gap-2 pt-1" aria-label="Social profiles">
+              <a href="https://github.com/kiancolecossid01-cyber" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (kiancolecossid01-cyber)" class="group inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest/70 dark:bg-dark-surface-container/60 border border-light-outline-variant/70 dark:border-dark-outline-variant/70 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary hover:border-light-primary dark:hover:border-dark-primary hover:-translate-y-0.5 hover:shadow-sm active:translate-y-0 transition-all duration-state-change">
+                <i data-lucide="github" class="w-4 h-4 group-hover:scale-110 transition-transform duration-state-change" aria-hidden="true"></i>
+                <span data-design-text-token="label-md" class="font-label text-label-md">GitHub</span>
+              </a>
+
+              <a href="https://web.facebook.com/koykoy.cossid/" target="_blank" rel="noopener noreferrer" aria-label="Facebook profile (koykoy.cossid)" class="group inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest/70 dark:bg-dark-surface-container/60 border border-light-outline-variant/70 dark:border-dark-outline-variant/70 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary hover:border-light-primary dark:hover:border-dark-primary hover:-translate-y-0.5 hover:shadow-sm active:translate-y-0 transition-all duration-state-change">
+                <i data-lucide="facebook" class="w-4 h-4 group-hover:scale-110 transition-transform duration-state-change" aria-hidden="true"></i>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Facebook</span>
+              </a>
+
+              <a href="#contact" aria-label="Email contact section" class="group inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest/70 dark:bg-dark-surface-container/60 border border-light-outline-variant/70 dark:border-dark-outline-variant/70 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary hover:border-light-primary dark:hover:border-dark-primary hover:-translate-y-0.5 hover:shadow-sm active:translate-y-0 transition-all duration-state-change">
+                <i data-lucide="mail" class="w-4 h-4 group-hover:scale-110 transition-transform duration-state-change" aria-hidden="true"></i>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Email</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="md:col-span-5 flex justify-center md:justify-end">
+            <div class="relative w-full max-w-[320px] sm:max-w-[350px] mb-4">
+              <div aria-hidden="true" class="pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-tr from-light-primary/15 via-transparent to-light-secondary/15 dark:from-emerald-500/15 dark:via-transparent dark:to-green-400/10 blur-2xl"></div>
+              <div class="relative rounded-2xl overflow-hidden aspect-[10/11] bg-light-surface-container dark:bg-[#0B1510] border border-light-outline-variant/90 dark:border-emerald-400/25 shadow-xl dark:shadow-[0_20px_50px_-15px_rgba(0,0,0,0.75)]">
+                <img data-picture="hero" alt="Portrait of the IT student portfolio owner" class="w-full h-full object-cover object-top">
+              </div>
+              <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 z-10 inline-flex items-center px-5 py-2 rounded-full bg-light-surface-container-lowest dark:bg-[#0B1610] border border-light-outline-variant dark:border-emerald-700/70 shadow-lg whitespace-nowrap">
+                <span data-design-text-token="label-md" class="font-label text-[13px] font-medium text-light-on-surface dark:text-emerald-50">IT Student/Developer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. About Me -->
+      <section id="about" aria-labelledby="about-heading" class="py-12 sm:py-16 md:py-20 scroll-mt-20 border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 flex flex-col gap-8 sm:gap-10">
+          <div class="flex flex-col gap-2 max-w-2xl">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">01 / ABOUT ME</span>
+            <h2 id="about-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              Grounded in fundamentals, curious about systems.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            <div class="lg:col-span-6 flex flex-col gap-4 sm:gap-5">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                I am an Information Technology undergraduate at <strong class="font-semibold text-light-on-surface dark:text-dark-on-surface">Davao del Sur State College</strong> pursuing a degree in <strong class="font-semibold text-light-on-surface dark:text-dark-on-surface">Bachelor of Science in Information Technology</strong>. My coursework and personal projects focus on bridging software engineering with reliable infrastructure.
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Whether designing a role-based web application, or diagnosing network hardware issues, I enjoy understanding how every layer of a system works together.
+              </p>
+              <div class="p-4 sm:p-5 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border-l-4 border-light-primary dark:border-dark-primary border-y border-r border-y-light-outline-variant/60 border-r-light-outline-variant/60 dark:border-y-dark-outline-variant/60 dark:border-r-dark-outline-variant/60">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  <strong class="font-semibold text-light-on-surface dark:text-dark-on-surface">Career Goal:</strong> Seeking an IT or software development internship where I can contribute to production web or systems projects, and grow into a developer.
+                </p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- COMPONENT: card-elevated -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group flex flex-col gap-3 p-5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:-translate-y-1 hover:shadow-md transition-all duration-surface-enter ease-surface-enter">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary">
+                  <i data-lucide="code-2" class="w-4 h-4 group-hover:scale-110 transition-transform duration-state-change" aria-hidden="true"></i>
+                </span>
+                <div class="flex flex-col gap-1">
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Full-Stack Focus</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Building responsive interfaces backed by structured MySQL databases.</p>
+                </div>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group flex flex-col gap-3 p-5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:-translate-y-1 hover:shadow-md transition-all duration-surface-enter ease-surface-enter">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary">
+                  <i data-lucide="puzzle" class="w-4 h-4 group-hover:scale-110 transition-transform duration-state-change" aria-hidden="true"></i>
+                </span>
+                <div class="flex flex-col gap-1">
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Analytical Mindset</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-balance">Breaking down complex bugs on hardware and code.</p>
+                </div>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group flex flex-col gap-3 p-5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-secondary dark:hover:border-dark-secondary hover:-translate-y-1 hover:shadow-md transition-all duration-surface-enter ease-surface-enter">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-secondary/10 dark:bg-dark-secondary/15 text-light-secondary dark:text-dark-secondary">
+                  <i data-lucide="users" class="w-4 h-4 group-hover:scale-110 transition-transform duration-state-change" aria-hidden="true"></i>
+                </span>
+                <div class="flex flex-col gap-1">
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Team Collaboration</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Clear documentation and Git workflows in academic team builds.</p>
+                </div>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group flex flex-col gap-3 p-5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-secondary dark:hover:border-dark-secondary hover:-translate-y-1 hover:shadow-md transition-all duration-surface-enter ease-surface-enter">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-secondary/10 dark:bg-dark-secondary/15 text-light-secondary dark:text-dark-secondary">
+                  <i data-lucide="cpu" class="w-4 h-4 group-hover:scale-110 transition-transform duration-state-change" aria-hidden="true"></i>
+                </span>
+                <div class="flex flex-col gap-1">
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Systems &amp; Networking</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Hands-on hardware troubleshooting, and network security.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Skills and Technologies -->
+      <section id="skills" aria-labelledby="skills-heading" class="py-12 sm:py-16 md:py-20 scroll-mt-20 bg-light-surface-container-low/65 dark:bg-[#06100B]/55 backdrop-blur-[2px] border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 flex flex-col gap-8 sm:gap-10">
+          <div class="flex flex-col gap-2 max-w-2xl">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">02 / SKILLS &amp; TECHNOLOGIES</span>
+            <h2 id="skills-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              Core technical stack and tools.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 items-stretch">
+            <!-- Programming -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-4 p-5 sm:p-6 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:-translate-y-1 hover:shadow-md transition-all duration-surface-enter ease-surface-enter h-full">
+              <header class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary shrink-0">
+                    <i data-lucide="braces" class="w-4 h-4" aria-hidden="true"></i>
+                  </span>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Programming</h3>
+                </div>
+                <span data-design-text-token="mono-sm" class="px-2 py-0.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">4</span>
+              </header>
+              <div class="flex flex-col gap-3 flex-1">
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:-translate-y-0.5 transition-all duration-state-change font-mono text-mono-sm">Java</span>
+                  <span class="px-3 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:-translate-y-0.5 transition-all duration-state-change font-mono text-mono-sm">JavaScript</span>
+                  <span class="px-3 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:-translate-y-0.5 transition-all duration-state-change font-mono text-mono-sm">PHP</span>
+                  <span class="px-3 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:-translate-y-0.5 transition-all duration-state-change font-mono text-mono-sm">Python</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Object-oriented design, backend scripting, and ML data pipelines.</p>
+                <div class="w-full h-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden mt-auto pt-0">
+                  <div class="skill-bar h-full rounded-full bg-light-primary dark:bg-dark-primary origin-left transition-transform duration-500 ease-out" data-scale="0.88" style="transform: scaleX(0.88);"></div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Web Development -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-4 p-5 sm:p-6 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-secondary dark:hover:border-dark-secondary hover:-translate-y-1 hover:shadow-md transition-all duration-surface-enter ease-surface-enter h-full">
+              <header class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-secondary/10 dark:bg-dark-secondary/15 text-light-secondary dark:text-dark-secondary shrink-0">
+                    <i data-lucide="globe" class="w-4 h-4" aria-hidden="true"></i>
+                  </span>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Web Development</h3>
+                </div>
+                <span data-design-text-token="mono-sm" class="px-2 py-0.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">4</span>
+              </header>
+              <div class="flex flex-col gap-3 flex-1">
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-secondary dark:hover:border-dark-secondary hover:-translate-y-0.5 transition-all duration-state-change font-mono text-mono-sm">HTML</span>
+                  <span class="px-3 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-secondary dark:hover:border-dark-secondary hover:-translate-y-0.5 transition-all duration-state-change font-mono text-mono-sm">CSS</span>
+                  <span class="px-3 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-secondary dark:hover:border-dark-secondary hover:-translate-y-0.5 transition-all duration-state-change font-mono text-mono-sm">React</span>
+                  <span class="px-3 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-secondary dark:hover:border-dark-secondary hover:-translate-y-0.5 transition-all duration-state-change font-mono text-mono-sm">Laravel</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Responsive UI layouts, component state, and full-stack MVC apps.</p>
+                <div class="w-full h-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden mt-auto">
+                  <div class="skill-bar h-full rounded-full bg-light-secondary dark:bg-dark-secondary origin-left transition-transform duration-500 ease-out" data-scale="0.90" style="transform: scaleX(0.90);"></div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Database -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-4 p-5 sm:p-6 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:-translate-y-1 hover:shadow-md transition-all duration-surface-enter ease-surface-enter h-full">
+              <header class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary shrink-0">
+                    <i data-lucide="database" class="w-4 h-4" aria-hidden="true"></i>
+                  </span>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Database</h3>
+                </div>
+                <span data-design-text-token="mono-sm" class="px-2 py-0.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">1</span>
+              </header>
+              <div class="flex flex-col gap-3 flex-1">
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:-translate-y-0.5 transition-all duration-state-change font-mono text-mono-sm">MySQL</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Relational schema design, role-based access queries, and normalization.</p>
+                <div class="w-full h-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden mt-auto">
+                  <div class="skill-bar h-full rounded-full bg-light-primary dark:bg-dark-primary origin-left transition-transform duration-500 ease-out" data-scale="0.82" style="transform: scaleX(0.82);"></div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Networking -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-4 p-5 sm:p-6 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-secondary dark:hover:border-dark-secondary hover:-translate-y-1 hover:shadow-md transition-all duration-surface-enter ease-surface-enter h-full md:col-span-1 lg:col-span-2">
+              <header class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-secondary/10 dark:bg-dark-secondary/15 text-light-secondary dark:text-dark-secondary shrink-0">
+                    <i data-lucide="shield-check" class="w-4 h-4" aria-hidden="true"></i>
+                  </span>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Networking</h3>
+                </div>
+                <span data-design-text-token="mono-sm" class="px-2 py-0.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2</span>
+              </header>
+              <div class="flex flex-col gap-3 flex-1">
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-secondary dark:hover:border-dark-secondary hover:-translate-y-0.5 transition-all duration-state-change font-mono text-mono-sm">Computer Networking</span>
+                  <span class="px-3 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-secondary dark:hover:border-dark-secondary hover:-translate-y-0.5 transition-all duration-state-change font-mono text-mono-sm">Network Security</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">TCP/IP fundamentals, LAN troubleshooting, firewall rules, and secure service configuration.</p>
+                <div class="w-full h-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden mt-auto">
+                  <div class="skill-bar h-full rounded-full bg-light-secondary dark:bg-dark-secondary origin-left transition-transform duration-500 ease-out" data-scale="0.84" style="transform: scaleX(0.84);"></div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Tools -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-4 p-5 sm:p-6 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:-translate-y-1 hover:shadow-md transition-all duration-surface-enter ease-surface-enter h-full md:col-span-2 lg:col-span-1">
+              <header class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary shrink-0">
+                    <i data-lucide="wrench" class="w-4 h-4" aria-hidden="true"></i>
+                  </span>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Tools</h3>
+                </div>
+                <span data-design-text-token="mono-sm" class="px-2 py-0.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">5</span>
+              </header>
+              <div class="flex flex-col gap-3 flex-1">
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:-translate-y-0.5 transition-all duration-state-change font-mono text-mono-sm">Git</span>
+                  <span class="px-3 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:-translate-y-0.5 transition-all duration-state-change font-mono text-mono-sm">GitHub</span>
+                  <span class="px-3 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:-translate-y-0.5 transition-all duration-state-change font-mono text-mono-sm">VS Code</span>
+                  <span class="px-3 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:-translate-y-0.5 transition-all duration-state-change font-mono text-mono-sm">NetBeans</span>
+                  
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden mt-auto">
+                  <div class="skill-bar h-full rounded-full bg-light-primary dark:bg-dark-primary origin-left transition-transform duration-500 ease-out" data-scale="0.88" style="transform: scaleX(0.88);"></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Projects -->
+      <section id="projects" aria-labelledby="projects-heading" class="py-12 sm:py-16 md:py-20 scroll-mt-20 border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 flex flex-col gap-8 sm:gap-10">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6">
+            <div class="flex flex-col gap-2 max-w-2xl">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">03 / PROJECTS</span>
+              <h2 id="projects-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+                Academic and personal builds.
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Selected full-stack and data-driven systems built from problem discovery to working implementation.
+              </p>
+            </div>
+
+            <!-- Project Category Filter Bar -->
+            <div role="group" aria-label="Filter projects by category" class="inline-flex flex-wrap sm:flex-nowrap items-center gap-1.5 p-1.5 rounded-xl sm:rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant w-full sm:w-auto self-start lg:self-auto">
+              <button type="button" data-filter="all" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="filter-chip flex-1 sm:flex-initial justify-center inline-flex items-center gap-1.5 min-h-[38px] px-3.5 sm:px-4 py-1.5 rounded-lg sm:rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-sm hover:-translate-y-0.5 active:scale-95 transition-all duration-state-change ease-state-change">
+                <i data-lucide="layers" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="label-md" class="font-label text-label-md">All</span>
+                <span class="font-mono text-mono-sm opacity-80">2</span>
+              </button>
+              <button type="button" data-filter="web-ml" data-component-id="chip-filter-idle" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip flex-1 sm:flex-initial justify-center inline-flex items-center gap-1.5 min-h-[38px] px-3.5 sm:px-4 py-1.5 rounded-lg sm:rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-lowest dark:hover:bg-dark-surface-container-low hover:-translate-y-0.5 active:scale-95 transition-all duration-state-change ease-state-change">
+                <i data-lucide="radar" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Web &amp; ML</span>
+                <span class="font-mono text-mono-sm opacity-70">1</span>
+              </button>
+              <button type="button" data-filter="web-app" data-component-id="chip-filter-idle" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip flex-1 sm:flex-initial justify-center inline-flex items-center gap-1.5 min-h-[38px] px-3.5 sm:px-4 py-1.5 rounded-lg sm:rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-lowest dark:hover:bg-dark-surface-container-low hover:-translate-y-0.5 active:scale-95 transition-all duration-state-change ease-state-change">
+                <i data-lucide="layout-dashboard" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Web App</span>
+                <span class="font-mono text-mono-sm opacity-70">1</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="projects-grid" class="flex flex-col gap-6">
+            <!-- Project 1: EcoTrace -->
+            <article data-category="web-ml" data-project-id="ecotrace" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card group grid grid-cols-1 md:grid-cols-12 rounded-lg overflow-hidden bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:-translate-y-0.5 hover:shadow-lg transition-all duration-surface-enter ease-surface-enter">
+              <div class="md:col-span-5 relative aspect-[16/10] md:aspect-auto md:min-h-[290px] overflow-hidden bg-light-surface-container dark:bg-dark-surface-container border-b md:border-b-0 md:border-r border-light-outline-variant dark:border-dark-outline-variant">
+                <img data-picture="ecotrace" alt="EcoTrace garbage collection monitoring dashboard interface" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 ease-out">
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent"></div>
+                <div class="absolute top-3 left-3 right-3 sm:top-3.5 sm:left-3.5 sm:right-3.5 flex items-center justify-between gap-2">
+                  <span data-design-text-token="mono-sm" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-low/95 backdrop-blur-sm text-light-secondary dark:text-dark-secondary border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-mono text-mono-sm shadow-xs">
+                    <i data-lucide="radar" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    Web &amp; ML System
+                  </span>
+                  <span class="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-sm text-white font-mono text-mono-sm">01</span>
+                </div>
+              </div>
+
+              <div class="md:col-span-7 flex flex-col justify-between">
+                <div class="p-5 sm:p-6 md:p-7 flex flex-col gap-4 flex-1">
+                  <header class="flex flex-col gap-1.5">
+                    <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface group-hover:text-light-primary dark:group-hover:text-dark-primary transition-colors duration-state-change">EcoTrace</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                      Garbage Collection Monitoring System with GPS Tracking, QR Code Verification, and Machine Learning-Based Delay Prediction.
+                    </p>
+                  </header>
+
+                  <ul class="flex flex-col gap-2 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 mt-0.5 text-light-secondary dark:text-dark-secondary shrink-0" aria-hidden="true"></i><span>Live GPS route monitoring for collection fleets</span></li>
+                    <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 mt-0.5 text-light-secondary dark:text-dark-secondary shrink-0" aria-hidden="true"></i><span>QR checkpoint verification &amp; ML delay forecasting</span></li>
+                  </ul>
+
+                  <div class="flex flex-wrap gap-1.5 mt-auto pt-2">
+                    <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-mono text-mono-sm">Laravel</span>
+                    <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-mono text-mono-sm">Python</span>
+                    <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-mono text-mono-sm">MySQL</span>
+                    <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-mono text-mono-sm">Tailwind CSS</span>
+                  </div>
+                </div>
+
+                <footer class="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 md:px-7 py-3.5 sm:py-4 bg-light-surface-container-low/60 dark:bg-dark-surface-container/60 border-t border-light-outline-variant dark:border-dark-outline-variant">
+                  <button type="button" class="open-project-btn group/btn inline-flex items-center justify-center gap-2 min-h-[40px] px-4 py-2 rounded-sm bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary hover:bg-light-primary dark:hover:bg-dark-primary hover:text-light-on-primary dark:hover:text-dark-on-primary hover:-translate-y-0.5 hover:shadow-sm active:translate-y-0 active:scale-[0.98] transition-all duration-state-change" data-project="ecotrace">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">View Details</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform duration-state-change group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" aria-hidden="true"></i>
+                  </button>
+                  <span data-design-text-token="mono-sm" class="inline-flex items-center gap-1.5 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <i data-lucide="lock" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    Repo on request
+                  </span>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Project 2: IT Equipment Management System -->
+            <article data-category="web-app" data-project-id="itequipment" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card group grid grid-cols-1 md:grid-cols-12 rounded-lg overflow-hidden bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:-translate-y-0.5 hover:shadow-lg transition-all duration-surface-enter ease-surface-enter">
+              <div class="md:col-span-5 relative aspect-[16/10] md:aspect-auto md:min-h-[290px] overflow-hidden bg-light-surface-container dark:bg-dark-surface-container border-b md:border-b-0 md:border-r border-light-outline-variant dark:border-dark-outline-variant">
+                <img data-picture="itequipment" alt="IT Equipment Management System web dashboard on laptop" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 ease-out">
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent"></div>
+                <div class="absolute top-3 left-3 right-3 sm:top-3.5 sm:left-3.5 sm:right-3.5 flex items-center justify-between gap-2">
+                  <span data-design-text-token="mono-sm" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-low/95 backdrop-blur-sm text-light-primary dark:text-dark-primary border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-mono text-mono-sm shadow-xs">
+                    <i data-lucide="layout-dashboard" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    Web Application
+                  </span>
+                  <span class="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-sm text-white font-mono text-mono-sm">02</span>
+                </div>
+              </div>
+
+              <div class="md:col-span-7 flex flex-col justify-between">
+                <div class="p-5 sm:p-6 md:p-7 flex flex-col gap-4 flex-1">
+                  <header class="flex flex-col gap-1.5">
+                    <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface group-hover:text-light-primary dark:group-hover:text-dark-primary transition-colors duration-state-change">IT Equipment Management System</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                      Web-based equipment inventory and assignment system featuring Superadmin, Admin, and User role-based access control.
+                    </p>
+                  </header>
+
+                  <ul class="flex flex-col gap-2 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 mt-0.5 text-light-secondary dark:text-dark-secondary shrink-0" aria-hidden="true"></i><span>Superadmin, Admin &amp; User permission tiers</span></li>
+                    <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 mt-0.5 text-light-secondary dark:text-dark-secondary shrink-0" aria-hidden="true"></i><span>Asset checkout, return logs &amp; MySQL inventory</span></li>
+                  </ul>
+
+                  <div class="flex flex-wrap gap-1.5 mt-auto pt-2">
+                    <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-mono text-mono-sm">PHP</span>
+                    <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-mono text-mono-sm">Laravel</span>
+                    <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-mono text-mono-sm">MySQL</span>
+                    <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-mono text-mono-sm">Tailwind CSS</span>
+                  </div>
+                </div>
+
+                <footer class="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 md:px-7 py-3.5 sm:py-4 bg-light-surface-container-low/60 dark:bg-dark-surface-container/60 border-t border-light-outline-variant dark:border-dark-outline-variant">
+                  <button type="button" class="open-project-btn group/btn inline-flex items-center justify-center gap-2 min-h-[40px] px-4 py-2 rounded-sm bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary hover:bg-light-primary dark:hover:bg-dark-primary hover:text-light-on-primary dark:hover:text-dark-on-primary hover:-translate-y-0.5 hover:shadow-sm active:translate-y-0 active:scale-[0.98] transition-all duration-state-change" data-project="itequipment">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">View Details</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform duration-state-change group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" aria-hidden="true"></i>
+                  </button>
+                  <span data-design-text-token="mono-sm" class="inline-flex items-center gap-1.5 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <i data-lucide="lock" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    Repo on request
+                  </span>
+                </footer>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Education -->
+      <section id="education" aria-labelledby="education-heading" class="py-12 sm:py-16 md:py-20 scroll-mt-20 bg-light-surface-container-low/65 dark:bg-[#06100B]/55 backdrop-blur-[2px] border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 flex flex-col gap-8 sm:gap-10">
+          <div class="flex flex-col gap-2 max-w-2xl">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">04 / EDUCATION</span>
+            <h2 id="education-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              Academic background.
+            </h2>
+          </div>
+
+          <!-- Academic Background Card (Stacked on Phone, Table on Tablet/Desktop) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+            <div class="px-5 sm:px-6 py-4 sm:py-5 border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary shrink-0">
+                <i data-lucide="graduation-cap" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Educational Attainment</h3>
+            </div>
+
+            <!-- Phone Stacked View -->
+            <div class="md:hidden divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <div class="p-5 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">College</span>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary border border-light-primary/30 dark:border-dark-primary/30 font-mono text-mono-sm">Ongoing</span>
+                </div>
+                <p class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Davao del Sur State College</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Bachelor of Science in Information Technology</p>
+              </div>
+
+              <div class="p-5 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Senior High School</span>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-light-secondary/10 dark:bg-dark-secondary/15 text-light-secondary dark:text-dark-secondary border border-light-secondary/30 dark:border-dark-secondary/30 font-mono text-mono-sm">Completed</span>
+                </div>
+                <p class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Tacul Agricultural Vocational Senior High School</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Electronic Products Assembly and Servicing (EPAS)</p>
+              </div>
+
+              <div class="p-5 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Junior High School</span>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-light-secondary/10 dark:bg-dark-secondary/15 text-light-secondary dark:text-dark-secondary border border-light-secondary/30 dark:border-dark-secondary/30 font-mono text-mono-sm">Completed</span>
+                </div>
+                <p class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Tacul Agricultural Vocational High School</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">General Academics</p>
+              </div>
+
+              <div class="p-5 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Elementary</span>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-light-secondary/10 dark:bg-dark-secondary/15 text-light-secondary dark:text-dark-secondary border border-light-secondary/30 dark:border-dark-secondary/30 font-mono text-mono-sm">Completed</span>
+                </div>
+                <p class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Sto. Niño Elementary School</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Academics and Sports</p>
+              </div>
+            </div>
+
+            <!-- Tablet & Desktop Table View -->
+            <div class="hidden md:block overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+                    <th scope="col" class="px-6 py-3.5 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">Education</th>
+                    <th scope="col" class="px-6 py-3.5 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">School</th>
+                    <th scope="col" class="px-6 py-3.5 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">Program</th>
+                    <th scope="col" class="px-6 py-3.5 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                  <tr class="hover:bg-light-surface-container-low/60 dark:hover:bg-dark-surface-container/60 transition-colors duration-state-change">
+                    <td class="px-6 py-4 font-headline text-title-md text-light-on-surface dark:text-dark-on-surface whitespace-nowrap">College</td>
+                    <td class="px-6 py-4 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Davao del Sur State College</td>
+                    <td class="px-6 py-4 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Bachelor of Science in Information Technology</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <span class="inline-flex items-center px-2.5 py-1 rounded-sm bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary border border-light-primary/30 dark:border-dark-primary/30 font-mono text-mono-sm">Ongoing</span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low/60 dark:hover:bg-dark-surface-container/60 transition-colors duration-state-change">
+                    <td class="px-6 py-4 font-headline text-title-md text-light-on-surface dark:text-dark-on-surface whitespace-nowrap">Senior High School</td>
+                    <td class="px-6 py-4 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Tacul Agricultural Vocational Senior High School</td>
+                    <td class="px-6 py-4 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Electronic Products Assembly and Servicing (EPAS)</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <span class="inline-flex items-center px-2.5 py-1 rounded-sm bg-light-secondary/10 dark:bg-dark-secondary/15 text-light-secondary dark:text-dark-secondary border border-light-secondary/30 dark:border-dark-secondary/30 font-mono text-mono-sm">Completed</span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low/60 dark:hover:bg-dark-surface-container/60 transition-colors duration-state-change">
+                    <td class="px-6 py-4 font-headline text-title-md text-light-on-surface dark:text-dark-on-surface whitespace-nowrap">Junior High School</td>
+                    <td class="px-6 py-4 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Tacul Agricultural Vocational High School</td>
+                    <td class="px-6 py-4 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">General Academics</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <span class="inline-flex items-center px-2.5 py-1 rounded-sm bg-light-secondary/10 dark:bg-dark-secondary/15 text-light-secondary dark:text-dark-secondary border border-light-secondary/30 dark:border-dark-secondary/30 font-mono text-mono-sm">Completed</span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low/60 dark:hover:bg-dark-surface-container/60 transition-colors duration-state-change">
+                    <td class="px-6 py-4 font-headline text-title-md text-light-on-surface dark:text-dark-on-surface whitespace-nowrap">Elementary</td>
+                    <td class="px-6 py-4 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Tacul Elementary School</td>
+                    <td class="px-6 py-4 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Academics</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <span class="inline-flex items-center px-2.5 py-1 rounded-sm bg-light-secondary/10 dark:bg-dark-secondary/15 text-light-secondary dark:text-dark-secondary border border-light-secondary/30 dark:border-dark-secondary/30 font-mono text-mono-sm">Completed</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. Contact Me -->
+      <section id="contact" aria-labelledby="contact-heading" class="py-12 sm:py-16 md:py-20 scroll-mt-20 bg-light-surface-container-low/65 dark:bg-[#06100B]/55 backdrop-blur-[2px]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 flex flex-col gap-8 sm:gap-10">
+          <div class="flex flex-col gap-2 max-w-2xl">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">05 / CONTACT ME</span>
+            <h2 id="contact-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              Let&#39;s connect for internships and collaborations.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            <!-- Direct Links -->
+            <div class="lg:col-span-5 flex flex-col gap-4">
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-5 sm:p-6 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-5">
+                <div class="flex items-center justify-between gap-3">
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Direct Channels</h3>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success/10 text-success font-mono text-mono-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+                    Open
+                  </span>
+                </div>
+                <div class="flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2 p-3 rounded-sm bg-light-surface-container-low/70 dark:bg-dark-surface-container/70 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:border-light-primary dark:hover:border-dark-primary transition-all duration-state-change min-w-0">
+                    <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kiancole.cossid01@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Compose email in Gmail to kiancole.cossid01@gmail.com" class="group flex items-center gap-3 min-w-0 flex-1">
+                      <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary shrink-0">
+                        <i data-lucide="mail" class="w-4 h-4" aria-hidden="true"></i>
+                      </span>
+                      <div class="flex flex-col min-w-0">
+                        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Email (Gmail)</span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface group-hover:text-light-primary dark:group-hover:text-dark-primary transition-colors duration-state-change truncate">kiancole.cossid01@gmail.com</span>
+                      </div>
+                    </a>
+                    <button id="copy-email-btn" type="button" aria-label="Copy email address" title="Copy email address" class="inline-flex items-center justify-center gap-1 min-h-[34px] px-2.5 py-1 rounded-sm border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary hover:border-light-primary dark:hover:border-dark-primary active:scale-95 transition-all duration-state-change shrink-0">
+                      <i data-lucide="copy" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      <span id="copy-email-label" class="font-mono text-mono-sm">Copy</span>
+                    </button>
+                  </div>
+                  <a href="https://github.com/kiancolecossid01-cyber" target="_blank" rel="noopener noreferrer" aria-label="Visit GitHub profile kiancolecossid01-cyber" class="group flex items-center justify-between gap-3 p-3 rounded-sm bg-light-surface-container-low/70 dark:bg-dark-surface-container/70 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:border-light-primary dark:hover:border-dark-primary hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-all duration-state-change min-w-0">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary shrink-0">
+                        <i data-lucide="github" class="w-4 h-4" aria-hidden="true"></i>
+                      </span>
+                      <div class="flex flex-col min-w-0">
+                        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">GitHub</span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface group-hover:text-light-primary dark:group-hover:text-dark-primary transition-colors duration-state-change truncate">kiancolecossid01-cyber</span>
+                      </div>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant group-hover:text-light-primary dark:group-hover:text-dark-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-state-change shrink-0" aria-hidden="true"></i>
+                  </a>
+                  <a href="https://web.facebook.com/koykoy.cossid/" target="_blank" rel="noopener noreferrer" aria-label="Visit Facebook profile koykoy.cossid" class="group flex items-center justify-between gap-3 p-3 rounded-sm bg-light-surface-container-low/70 dark:bg-dark-surface-container/70 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:border-light-primary dark:hover:border-dark-primary hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-all duration-state-change min-w-0">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-secondary/10 dark:bg-dark-secondary/15 text-light-secondary dark:text-dark-secondary shrink-0">
+                        <i data-lucide="facebook" class="w-4 h-4" aria-hidden="true"></i>
+                      </span>
+                      <div class="flex flex-col min-w-0">
+                        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Facebook</span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface group-hover:text-light-primary dark:group-hover:text-dark-primary transition-colors duration-state-change truncate">koykoy.cossid</span>
+                      </div>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant group-hover:text-light-primary dark:group-hover:text-dark-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-state-change shrink-0" aria-hidden="true"></i>
+                  </a>
+                  
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Based in Davao del Sur, Philippines. Available for on-site or remote IT internships.
+                </p>
+              </article>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="lg:col-span-7">
+              <form id="contact-form" novalidate class="p-5 sm:p-6 md:p-8 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                  <!-- COMPONENT: input-field-text -->
+                  <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Full Name</span>
+                    <input id="contact-name" name="name" type="text" required placeholder="Your full name" aria-describedby="contact-name-error" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 border border-light-outline-variant dark:border-dark-outline-variant focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary focus:outline-none text-body-md">
+                    <span id="contact-name-error" role="alert" class="hidden font-body text-body-sm text-light-error dark:text-dark-error">Please enter your name.</span>
+                  </label>
+
+                  <!-- COMPONENT: input-field-icon -->
+                  <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Email Address</span>
+                    <div class="relative flex items-center">
+                      <span aria-hidden="true" class="absolute left-3.5 text-light-on-surface-variant dark:text-dark-on-surface-variant pointer-events-none">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                      </span>
+                      <input id="contact-email" name="email" type="email" required inputmode="email" placeholder="you@domain.com" aria-describedby="contact-email-error" class="w-full min-h-[44px] pl-10 pr-3.5 py-2.5 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 border border-light-outline-variant dark:border-dark-outline-variant focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary focus:outline-none text-body-md">
+                    </div>
+                    <span id="contact-email-error" role="alert" class="hidden font-body text-body-sm text-light-error dark:text-dark-error">Please enter a valid email address.</span>
+                  </label>
+                </div>
+
+                <label class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Subject</span>
+                  <input id="contact-subject" name="subject" type="text" required placeholder="Internship inquiry or project collaboration" aria-describedby="contact-subject-error" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 border border-light-outline-variant dark:border-dark-outline-variant focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary focus:outline-none text-body-md">
+                  <span id="contact-subject-error" role="alert" class="hidden font-body text-body-sm text-light-error dark:text-dark-error">Please enter a subject.</span>
+                </label>
+
+                <label class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Message</span>
+                  <textarea id="contact-message" name="message" rows="4" required placeholder="Write your message here..." aria-describedby="contact-message-error" class="w-full px-3.5 py-2.5 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 border border-light-outline-variant dark:border-dark-outline-variant focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary focus:outline-none text-body-md"></textarea>
+                  <span id="contact-message-error" role="alert" class="hidden font-body text-body-sm text-light-error dark:text-dark-error">Please enter a message (at least 10 characters).</span>
+                </label>
+
+                <div class="flex flex-col gap-3">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
+                      <button id="contact-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="group w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:opacity-90 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-all duration-state-change ease-state-change">
+                        <i data-lucide="send" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-state-change" aria-hidden="true"></i>
+                        <span id="contact-submit-label" data-design-text-token="label-lg" class="font-label text-label-lg">Send Message</span>
+                      </button>
+                      <button id="contact-gmail-direct" type="button" class="group w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary hover:-translate-y-0.5 hover:shadow-sm active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-all duration-state-change ease-state-change">
+                        <i data-lucide="mail" class="w-4 h-4" aria-hidden="true"></i>
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Send in Gmail</span>
+                      </button>
+                    </div>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                      To: kiancole.cossid01@gmail.com
+                    </span>
+                  </div>
+                  <div id="contact-feedback" role="status" aria-live="polite" class="hidden p-3.5 rounded-sm border text-body-sm font-body flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <span id="contact-feedback-text"></span>
+                    <div id="contact-fallback-actions" class="hidden flex flex-wrap items-center gap-2 shrink-0">
+                      <a id="contact-gmail-fallback" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kiancole.cossid01@gmail.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-90 transition-opacity">
+                        <i data-lucide="mail" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        <span>Open Gmail</span>
+                      </a>
+                      <a id="contact-mailto-fallback" href="mailto:kiancole.cossid01@gmail.com" class="inline-flex items-center justify-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:border-light-primary dark:hover:border-dark-primary transition-colors">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        <span>Mail App</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-7 sm:py-8 border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface/75 dark:bg-[#06100B]/70 backdrop-blur-[2px]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Kian Cole D. Cossid — IT Student Portfolio
+        </p>
+        <a href="#top" class="group inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+          <span>Back to top</span>
+          <i data-lucide="arrow-up" class="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform duration-state-change" aria-hidden="true"></i>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Project Detail Modal (Bottom-sheet on Phone, Centered Modal on Desktop) -->
+  <dialog id="project-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-project-title" aria-describedby="modal-project-desc" class="m-0 mt-auto sm:m-auto w-full max-w-none sm:max-w-2xl max-h-[90dvh] flex-col rounded-t-2xl rounded-b-none sm:rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant p-0 open:flex">
+    <header class="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 border-b border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+      <div class="flex flex-col gap-1 min-w-0">
+        <span id="modal-project-category" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">Category</span>
+        <h2 id="modal-project-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Project Title</h2>
+      </div>
+      <button id="close-project-modal" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-primary dark:hover:text-dark-primary hover:rotate-90 active:scale-95 transition-all duration-state-change">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </header>
+    <div class="p-5 sm:p-6 flex flex-col gap-5 overflow-y-auto flex-1">
+      <div id="modal-project-image-wrap" class="hidden overflow-hidden rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container shrink-0">
+        <img id="modal-project-image" src="" alt="" class="w-full h-44 sm:h-56 object-cover">
+      </div>
+      <p id="modal-project-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
+      <div class="flex flex-col gap-2">
+        <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Key Capabilities</h3>
+        <ul id="modal-project-features" class="flex flex-col gap-2 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"></ul>
+      </div>
+      <div class="flex flex-col gap-2">
+        <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Technologies</h3>
+        <div id="modal-project-stack" class="flex flex-wrap gap-2"></div>
+      </div>
+    </div>
+    <footer class="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 py-4 border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container shrink-0">
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Repository available upon request.</span>
+      <button id="close-project-modal-btn" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:-translate-y-0.5 hover:shadow-sm active:translate-y-0 active:scale-[0.98] transition-all duration-state-change">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Close</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Resume Preview Modal (Bottom-sheet on Phone, Centered Modal on Desktop) -->
+  <dialog id="resume-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="resume-modal-title" class="m-0 mt-auto sm:m-auto w-full max-w-none sm:max-w-xl max-h-[90dvh] flex-col rounded-t-2xl rounded-b-none sm:rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant p-0 open:flex">
+    <header class="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 border-b border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+      <div class="flex flex-col gap-1 min-w-0">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">CURRICULUM VITAE</span>
+        <h2 id="resume-modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Kian Cole D. Cossid — Resume</h2>
+      </div>
+      <button id="close-resume-modal" type="button" aria-label="Close resume preview" class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-primary dark:hover:text-dark-primary hover:rotate-90 active:scale-95 transition-all duration-state-change">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </header>
+    <div class="p-5 sm:p-6 flex flex-col gap-4 overflow-y-auto flex-1">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        Attach your hosted PDF resume file when deploying this portfolio. Summary of sections included:
+      </p>
+      <ul class="flex flex-col gap-2.5 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-0.5 text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true"></i><span>Education: BS in Information Technology — Davao del Sur State College</span></li>
+        <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-0.5 text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true"></i><span>Projects: EcoTrace, IT Equipment Management System</span></li>
+        <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-0.5 text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true"></i><span>Skills: Java, JavaScript, PHP, Python, React, Laravel, MySQL, Networking</span></li>
+      </ul>
+    </div>
+    <footer class="flex items-center justify-end gap-3 px-5 sm:px-6 py-4 border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container shrink-0">
+      <button id="close-resume-modal-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[42px] px-5 py-2 rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:opacity-90 hover:-translate-y-0.5 hover:shadow-sm active:translate-y-0 active:scale-[0.98] transition-all duration-state-change">
+        <i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Done</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="mobile-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="mobile-drawer-title" class="m-0 ml-auto h-dvh max-h-dvh w-[min(85vw,320px)] flex-col justify-between bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border-l border-light-outline-variant dark:border-dark-outline-variant p-0 open:flex">
+    <div class="flex flex-col flex-1 overflow-y-auto">
+      <header class="flex items-center justify-between px-5 py-4 border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="relative flex h-3 w-3 shrink-0" aria-hidden="true">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.75)]"></span>
+          </span>
+          <h2 id="mobile-drawer-title" data-design-text-token="title-md" class="font-headline text-title-md truncate">Menu</h2>
+        </div>
+        <button id="mobile-menu-close" type="button" aria-label="Close navigation menu" class="inline-flex items-center justify-center w-10 h-10 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-primary dark:hover:text-dark-primary hover:rotate-90 active:scale-95 transition-all duration-state-change">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </header>
+      <nav aria-label="Mobile navigation" class="p-4 flex flex-col gap-1.5">
+        <a href="#about" class="mobile-nav-link flex items-center gap-3 min-h-[48px] px-3.5 py-2.5 rounded-sm font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-primary dark:hover:text-dark-primary transition-all duration-state-change">
+          <i data-lucide="user" class="w-4 h-4 text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true"></i>
+          <span>About</span>
+        </a>
+        <a href="#skills" class="mobile-nav-link flex items-center gap-3 min-h-[48px] px-3.5 py-2.5 rounded-sm font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-primary dark:hover:text-dark-primary transition-all duration-state-change">
+          <i data-lucide="cpu" class="w-4 h-4 text-light-secondary dark:text-dark-secondary shrink-0" aria-hidden="true"></i>
+          <span>Skills</span>
+        </a>
+        <a href="#projects" class="mobile-nav-link flex items-center gap-3 min-h-[48px] px-3.5 py-2.5 rounded-sm font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-primary dark:hover:text-dark-primary transition-all duration-state-change">
+          <i data-lucide="folder-git-2" class="w-4 h-4 text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true"></i>
+          <span>Projects</span>
+        </a>
+        <a href="#education" class="mobile-nav-link flex items-center gap-3 min-h-[48px] px-3.5 py-2.5 rounded-sm font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-primary dark:hover:text-dark-primary transition-all duration-state-change">
+          <i data-lucide="graduation-cap" class="w-4 h-4 text-light-secondary dark:text-dark-secondary shrink-0" aria-hidden="true"></i>
+          <span>Education</span>
+        </a>
+        <a href="#contact" class="mobile-nav-link flex items-center gap-3 min-h-[48px] px-3.5 py-2.5 rounded-sm font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-primary dark:hover:text-dark-primary transition-all duration-state-change">
+          <i data-lucide="mail" class="w-4 h-4 text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true"></i>
+          <span>Contact</span>
+        </a>
+      </nav>
+    </div>
+    <footer class="p-4 border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low/70 dark:bg-dark-surface-container/70 flex flex-col gap-2">
+      <button id="mobile-resume-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:bg-light-primary-container dark:hover:opacity-90 active:scale-[0.98] transition-all duration-state-change">
+        <i data-lucide="file-text" class="w-4 h-4" aria-hidden="true"></i>
+        <span>View Resume Summary</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Populate pictures from pictures.js
+      var pictures = globalThis.portfolioPictures || {};
+      document.querySelectorAll('img[data-picture]').forEach(function (img) {
+        var key = img.getAttribute('data-picture');
+        var entry = pictures[key];
+        if (!entry) return;
+        var src = typeof entry === 'string' ? entry : entry.src;
+        if (src) img.src = src;
+        if (typeof entry === 'object' && entry.alt) img.alt = entry.alt;
+      });
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      // Theme toggle with safe storage
+      var themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          try {
+            localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
+          } catch (e) {}
+        });
+      }
+
+      // Scroll progress bar & active navigation link highlight
+      var progressBar = document.getElementById('scroll-progress');
+      var navLinks = document.querySelectorAll('a[data-nav-link]');
+      var sectionIds = ['about', 'skills', 'projects', 'education', 'contact'];
+      function updateScrollProgress() {
+        if (!progressBar) return;
+        var scrollTop = window.scrollY || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressBar.style.width = pct.toFixed(1) + '%';
+      }
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      if ('IntersectionObserver' in window && navLinks.length) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var id = entry.target.getAttribute('id');
+            navLinks.forEach(function (link) {
+              var isMatch = link.getAttribute('href') === '#' + id;
+              link.classList.toggle('text-light-primary', isMatch);
+              link.classList.toggle('dark:text-dark-primary', isMatch);
+              link.classList.toggle('after:scale-x-100', isMatch);
+            });
+          });
+        }, { rootMargin: '-35% 0px -55% 0px' });
+
+        sectionIds.forEach(function (id) {
+          var sec = document.getElementById(id);
+          if (sec) observer.observe(sec);
+        });
+      }
+
+      // Backdrop click-to-close helper for <dialog>
+      function enableBackdropClose(dialogEl) {
+        if (!dialogEl) return;
+        dialogEl.addEventListener('click', function (e) {
+          if (e.target === dialogEl) dialogEl.close();
+        });
+      }
+
+      // Mobile drawer
+      var mobileDrawer = document.getElementById('mobile-drawer');
+      var mobileOpen = document.getElementById('mobile-menu-open');
+      var mobileClose = document.getElementById('mobile-menu-close');
+      enableBackdropClose(mobileDrawer);
+      if (mobileOpen && mobileDrawer) {
+        mobileOpen.addEventListener('click', function () { mobileDrawer.showModal(); });
+      }
+      if (mobileClose && mobileDrawer) {
+        mobileClose.addEventListener('click', function () { mobileDrawer.close(); });
+      }
+      document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (mobileDrawer && mobileDrawer.open) mobileDrawer.close();
+        });
+      });
+
+      // Project filtering
+      var filterChips = document.querySelectorAll('.filter-chip');
+      var projectCards = document.querySelectorAll('.project-card');
+      var activeChipClass = 'filter-chip flex-1 sm:flex-initial justify-center inline-flex items-center gap-1.5 min-h-[38px] px-3.5 sm:px-4 py-1.5 rounded-lg sm:rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-sm hover:-translate-y-0.5 active:scale-95 transition-all duration-state-change ease-state-change';
+      var idleChipClass = 'filter-chip flex-1 sm:flex-initial justify-center inline-flex items-center gap-1.5 min-h-[38px] px-3.5 sm:px-4 py-1.5 rounded-lg sm:rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-lowest dark:hover:bg-dark-surface-container-low hover:-translate-y-0.5 active:scale-95 transition-all duration-state-change ease-state-change';
+      filterChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var selected = chip.getAttribute('data-filter');
+          filterChips.forEach(function (c) {
+            var active = c === chip;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            c.className = active ? activeChipClass : idleChipClass;
+          });
+          projectCards.forEach(function (card) {
+            var cat = card.getAttribute('data-category');
+            if (selected === 'all' || cat === selected) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // Project modal data
+      var projectData = {
+        ecotrace: {
+          category: 'Web & ML System',
+          title: 'EcoTrace',
+          desc: 'Garbage Collection Monitoring System with GPS Tracking, QR Code Verification, and Machine Learning-Based Delay Prediction.',
+          features: [
+            'Real-time collection truck GPS route monitoring',
+            'QR code scan verification at designated collection checkpoints',
+            'Machine learning model predicting potential route delays'
+          ],
+          stack: ['Laravel', 'Python', 'MySQL', 'Tailwind CSS']
+        },
+        beansense: {
+          category: 'IoT & Embedded',
+          title: 'BeanSense',
+          desc: 'IoT-Based Green Coffee Bean Monitoring System using ESP32 to capture and monitor environmental storage conditions.',
+          features: [
+            'ESP32 microcontroller reading ambient temperature and humidity sensors',
+            'Automated telemetry logging for green coffee bean storage quality',
+            'Web dashboard alerts for threshold deviations'
+          ],
+          stack: ['ESP32', 'Arduino IDE', 'JavaScript', 'MySQL']
+        },
+        itequipment: {
+          category: 'Web Application',
+          title: 'IT Equipment Management System',
+          desc: 'A web-based equipment management system with Superadmin, Admin, and User roles for tracking hardware assets and requests.',
+          features: [
+            'Role-based access control for Superadmin, Admin, and User accounts',
+            'Equipment checkout, return logging, and status tracking',
+            'Searchable inventory records backed by MySQL'
+          ],
+          stack: ['PHP', 'Laravel', 'MySQL', 'Tailwind CSS']
+        },
+        gbank: {
+          category: 'Desktop Application',
+          title: 'GBank',
+          desc: 'Java-based banking management application built for structured account and transaction operations.',
+          features: [
+            'Customer account registration and authentication',
+            'Deposit, withdrawal, and fund transfer workflows',
+            'Persistent transaction history ledger'
+          ],
+          stack: ['Java', 'NetBeans', 'MySQL']
+        }
+      };
+
+      var projectModal = document.getElementById('project-modal');
+      enableBackdropClose(projectModal);
+      var closeProjectBtns = [document.getElementById('close-project-modal'), document.getElementById('close-project-modal-btn')];
+      document.querySelectorAll('.open-project-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-project');
+          var item = projectData[key];
+          if (!item || !projectModal) return;
+          document.getElementById('modal-project-category').textContent = item.category;
+          document.getElementById('modal-project-title').textContent = item.title;
+          document.getElementById('modal-project-desc').textContent = item.desc;
+          var modalImgWrap = document.getElementById('modal-project-image-wrap');
+          var modalImg = document.getElementById('modal-project-image');
+          var picEntry = (globalThis.portfolioPictures || {})[key];
+          if (modalImgWrap && modalImg && picEntry) {
+            var picSrc = typeof picEntry === 'string' ? picEntry : picEntry.src;
+            if (picSrc) {
+              modalImg.src = picSrc;
+              modalImg.alt = (typeof picEntry === 'object' && picEntry.alt) ? picEntry.alt : item.title;
+              modalImgWrap.classList.remove('hidden');
+            } else {
+              modalImgWrap.classList.add('hidden');
+            }
+          } else if (modalImgWrap) {
+            modalImgWrap.classList.add('hidden');
+          }
+          var featList = document.getElementById('modal-project-features');
+          featList.innerHTML = '';
+          item.features.forEach(function (f) {
+            var li = document.createElement('li');
+            li.className = 'flex items-start gap-2.5';
+            var dot = document.createElement('span');
+            dot.className = 'w-1.5 h-1.5 rounded-full bg-light-secondary dark:bg-dark-secondary mt-2 shrink-0';
+            dot.setAttribute('aria-hidden', 'true');
+            var text = document.createElement('span');
+            text.textContent = f;
+            li.appendChild(dot);
+            li.appendChild(text);
+            featList.appendChild(li);
+          });
+          var stackWrap = document.getElementById('modal-project-stack');
+          stackWrap.innerHTML = '';
+          item.stack.forEach(function (tech) {
+            var span = document.createElement('span');
+            span.className = 'px-2.5 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm';
+            span.textContent = tech;
+            stackWrap.appendChild(span);
+          });
+          projectModal.showModal();
+        });
+      });
+      closeProjectBtns.forEach(function (b) {
+        if (b && projectModal) b.addEventListener('click', function () { projectModal.close(); });
+      });
+
+      // Resume modal
+      var resumeModal = document.getElementById('resume-modal');
+      enableBackdropClose(resumeModal);
+      var openResume = document.getElementById('open-resume-modal');
+      var mobileResumeBtn = document.getElementById('mobile-resume-btn');
+      if (openResume && resumeModal) {
+        openResume.addEventListener('click', function () { resumeModal.showModal(); });
+      }
+      if (mobileResumeBtn && resumeModal) {
+        mobileResumeBtn.addEventListener('click', function () {
+          if (mobileDrawer && mobileDrawer.open) mobileDrawer.close();
+          resumeModal.showModal();
+        });
+      }
+      [document.getElementById('close-resume-modal'), document.getElementById('close-resume-modal-btn')].forEach(function (b) {
+        if (b && resumeModal) b.addEventListener('click', function () { resumeModal.close(); });
+      });
+
+      // Copy email shortcut in Direct Channels
+      var copyEmailBtn = document.getElementById('copy-email-btn');
+      var copyEmailLabel = document.getElementById('copy-email-label');
+      var targetEmail = 'kiancole.cossid01@gmail.com';
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            resolve();
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+      if (copyEmailBtn && copyEmailLabel) {
+        copyEmailBtn.addEventListener('click', function () {
+          copyText(targetEmail).then(function () {
+            copyEmailLabel.textContent = 'Copied!';
+            setTimeout(function () { copyEmailLabel.textContent = 'Copy'; }, 2000);
+          }).catch(function () {});
+        });
+      }
+
+      // Contact form validation & browser email delivery (FormSubmit AJAX + Gmail Web Compose)
+      var form = document.getElementById('contact-form');
+      if (form) {
+        var nameInput = document.getElementById('contact-name');
+        var emailInput = document.getElementById('contact-email');
+        var subjectInput = document.getElementById('contact-subject');
+        var messageInput = document.getElementById('contact-message');
+        var submitBtn = document.getElementById('contact-submit-btn');
+        var submitLabel = document.getElementById('contact-submit-label');
+        var gmailDirectBtn = document.getElementById('contact-gmail-direct');
+        var feedbackBox = document.getElementById('contact-feedback');
+        var feedbackText = document.getElementById('contact-feedback-text');
+        var fallbackActions = document.getElementById('contact-fallback-actions');
+        var gmailFallbackLink = document.getElementById('contact-gmail-fallback');
+        var mailtoLink = document.getElementById('contact-mailto-fallback');
+
+        function setError(input, errId, condition) {
+          var errEl = document.getElementById(errId);
+          if (!condition) {
+            input.setAttribute('aria-invalid', 'true');
+            errEl.classList.remove('hidden');
+            return false;
+          }
+          input.removeAttribute('aria-invalid');
+          errEl.classList.add('hidden');
+          return true;
+        }
+
+        function validateForm() {
+          var nameVal = nameInput.value.trim();
+          var emailVal = emailInput.value.trim();
+          var subjectVal = subjectInput.value.trim();
+          var messageVal = messageInput.value.trim();
+          var ok = true;
+          if (!setError(nameInput, 'contact-name-error', nameVal.length > 0)) ok = false;
+          if (!setError(emailInput, 'contact-email-error', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal))) ok = false;
+          if (!setError(subjectInput, 'contact-subject-error', subjectVal.length > 0)) ok = false;
+          if (!setError(messageInput, 'contact-message-error', messageVal.length >= 10)) ok = false;
+          return ok ? { name: nameVal, email: emailVal, subject: subjectVal, message: messageVal } : null;
+        }
+
+        function buildComposeUrls(vals) {
+          var bodyText = 'Name: ' + vals.name + '\nEmail: ' + vals.email + '\n\n' + vals.message;
+          return {
+            gmail: 'https://mail.google.com/mail/?view=cm&fs=1' +
+              '&to=' + encodeURIComponent(targetEmail) +
+              '&su=' + encodeURIComponent(vals.subject) +
+              '&body=' + encodeURIComponent(bodyText),
+            mailto: 'mailto:' + targetEmail +
+              '?subject=' + encodeURIComponent(vals.subject) +
+              '&body=' + encodeURIComponent(bodyText)
+          };
+        }
+
+        function showFeedback(type, text, urls) {
+          if (!feedbackBox || !feedbackText) return;
+          feedbackBox.className = 'p-3.5 rounded-sm border text-body-sm font-body flex flex-col sm:flex-row sm:items-center justify-between gap-3 ' +
+            (type === 'success'
+              ? 'bg-light-secondary/10 dark:bg-dark-secondary/15 border-light-secondary/40 dark:border-dark-secondary/40 text-light-on-surface dark:text-dark-on-surface'
+              : 'bg-light-primary/10 dark:bg-dark-primary/15 border-light-primary/40 dark:border-dark-primary/40 text-light-on-surface dark:text-dark-on-surface');
+          feedbackText.textContent = text;
+          if (urls && fallbackActions) {
+            if (gmailFallbackLink) gmailFallbackLink.setAttribute('href', urls.gmail);
+            if (mailtoLink) mailtoLink.setAttribute('href', urls.mailto);
+            fallbackActions.classList.remove('hidden');
+          } else if (fallbackActions) {
+            fallbackActions.classList.add('hidden');
+          }
+        }
+
+        if (gmailDirectBtn) {
+          gmailDirectBtn.addEventListener('click', function () {
+            var vals = validateForm();
+            if (!vals) {
+              if (feedbackBox) feedbackBox.classList.add('hidden');
+              return;
+            }
+            var urls = buildComposeUrls(vals);
+            window.open(urls.gmail, '_blank', 'noopener,noreferrer');
+            showFeedback('info', 'Gmail compose opened in a new tab with your message to ' + targetEmail + '.', urls);
+          });
+        }
+
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var vals = validateForm();
+          if (!vals) {
+            if (feedbackBox) feedbackBox.classList.add('hidden');
+            return;
+          }
+
+          var urls = buildComposeUrls(vals);
+
+          // When opened locally via file://, open Gmail compose directly in this browser
+          if (window.location.protocol === 'file:') {
+            window.open(urls.gmail, '_blank', 'noopener,noreferrer');
+            showFeedback('info', 'Opened Gmail in a new browser tab to send your message to ' + targetEmail + '.', urls);
+            return;
+          }
+
+          if (submitBtn) submitBtn.disabled = true;
+          if (submitLabel) submitLabel.textContent = 'Sending...';
+
+          try {
+            var response = await fetch('https://formsubmit.co/ajax/' + targetEmail, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+              },
+              body: JSON.stringify({
+                name: vals.name,
+                email: vals.email,
+                subject: vals.subject,
+                message: vals.message,
+                _subject: '[Portfolio] ' + vals.subject,
+                _replyto: vals.email,
+                _template: 'table'
+              })
+            });
+
+            if (response.ok) {
+              showFeedback('success', 'Message sent to ' + targetEmail + '! Thank you for reaching out.', null);
+              form.reset();
+            } else {
+              throw new Error('HTTP ' + response.status);
+            }
+          } catch (err) {
+            showFeedback('info', 'Direct background send is unavailable here—click "Open Gmail" to send directly in this browser.', urls);
+          } finally {
+            if (submitBtn) submitBtn.disabled = false;
+            if (submitLabel) submitLabel.textContent = 'Send Message';
+          }
+        });
+      }
+    });
+  </script>
+
+
+</body></html>
